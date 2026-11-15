@@ -1,3 +1,28 @@
+let currentLang = 'en';
+
+function toggleLanguage() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  document.getElementById('lang-text').innerText = currentLang === 'en' ? 'العربية' : 'English';
+  
+  // Handle text direction for Arabic
+  if (currentLang === 'ar') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+  } else {
+    document.documentElement.setAttribute('dir', 'ltr');
+    document.documentElement.setAttribute('lang', 'en');
+  }
+
+  // Swap all translatable elements
+  const elements = document.querySelectorAll('[data-en]');
+  elements.forEach(el => {
+    const translation = el.getAttribute(`data-${currentLang}`);
+    if (translation) {
+      el.innerText = translation;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const historyLog = [];
 
