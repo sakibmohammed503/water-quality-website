@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaPure - منصة جودة المياه والاستشارات</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="arabic">
+
+  <!-- ========== الترويسة ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <div class="brand">
+        <i class="fa-solid fa-droplet brand-icon"></i>
+        <div>
+          <h1 class="brand-title">AquaPure</h1>
+          <p class="brand-sub">التحقق والاستشارة الخبيرة</p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <a class="lang-link" href="index.html" hreflang="en" lang="en">
+          <i class="fa-solid fa-globe"></i> English
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========== القسم التعريفي ========== -->
+  <section class="hero">
+    <div class="hero-bubbles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero-inner">
+      <span class="hero-badge"><i class="fa-solid fa-droplet"></i> منصة معتمدة لسلامة المياه</span>
+      <h1 class="hero-title">اعرف بالضبط ما تحتويه مياهك</h1>
+      <p class="hero-sub">قيّم مستوى الأس الهيدروجيني والمواد الصلبة الذائبة والعكارة والكلور والحديد والعسر في ثوانٍ — واحصل على حكم واضح بسلامة المياه والعلاج المناسب وتقرير جاهز للطباعة أو الحفظ بصيغة PDF.</p>
+
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#input-panel" data-goto-tab="verify"><i class="fa-solid fa-flask"></i> ابدأ التحقق</a>
+        <button class="hero-btn hero-btn-ghost" type="button" data-goto-tab="counseling"><i class="fa-solid fa-user-doctor"></i> احجز استشارة</button>
+      </div>
+
+      <ul class="hero-facts">
+        <li><i class="fa-solid fa-check"></i> 7 معايير</li>
+        <li><i class="fa-solid fa-bolt"></i> نتيجة فورية</li>
+        <li><i class="fa-solid fa-file-pdf"></i> تقرير للطباعة</li>
+      </ul>
+    </div>
+
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,78 C160,54 320,102 480,96 C640,90 800,46 960,52 C1120,58 1280,104 1440,92 C1600,80 1760,38 1920,44 C2080,50 2240,96 2400,104 C2560,112 2720,66 2880,78 L2880,120 L0,120 Z"></path></svg>
+      <svg class="wave wave-2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,96 C200,70 400,110 600,104 C800,98 1000,62 1200,68 C1400,74 1600,112 1800,108 C2000,104 2200,70 2400,74 C2600,78 2760,108 2880,102 L2880,120 L0,120 Z"></path></svg>
+      <svg class="wave wave-3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,110 C240,96 480,118 720,114 C960,110 1200,92 1440,96 C1680,100 1920,120 2160,116 C2400,112 2640,96 2880,102 L2880,120 L0,120 Z"></path></svg>
+    </div>
+  </section>
+
+  <!-- ========== المحتوى الرئيسي ========== -->
+  <main class="page">
+
+    <!-- ---- تبويب التحقق من المياه ---- -->
+    <section id="verify-tab" class="tab-panel">
+
+      <div class="layout">
+
+        <!-- النموذج -->
+        <div id="input-panel" class="card">
+          <h2 class="card-title"><i class="fa-solid fa-flask"></i> معايير العينة</h2>
+          <p class="card-note">أدخل قياسات الاختبار أو اختر نموذجًا جاهزًا لتقييم سلامة المياه.</p>
+
+          <p class="label">نماذج سريعة</p>
+          <div class="preset-grid">
+            <button class="preset" type="button" data-preset="tap"><i class="fa-solid fa-faucet"></i> صنبور نظيف</button>
+            <button class="preset" type="button" data-preset="aquarium"><i class="fa-solid fa-fish"></i> حوض أسماك</button>
+            <button class="preset" type="button" data-preset="well"><i class="fa-solid fa-bore-hole"></i> مياه بئر</button>
+            <button class="preset" type="button" data-preset="polluted"><i class="fa-solid fa-triangle-exclamation"></i> مياه ملوثة</button>
+          </div>
+
+          <form id="water-form" class="form">
+
+            <div class="form-field">
+              <label for="sample-id">معرف العينة / اسم الموقع</label>
+              <input type="text" id="sample-id" placeholder="مثال: صنبور المطبخ - عينة رقم 1" required>
+            </div>
+
+            <div class="form-field">
+              <label for="water-source">مصدر المياه</label>
+              <select id="water-source">
+                <option value="Drinking / Municipal Tap">مياه الشرب / الصنبور البلدي</option>
+                <option value="Aquarium / Fish Tank">حوض أسماك / كائنات مائية</option>
+                <option value="Groundwater / Well">مياه جوفية / بئر</option>
+                <option value="Bottled Water">مياه معبأة</option>
+                <option value="Pond / Lake Sample">عينة بركة / بحيرة</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="form-field">
+                <label for="ph">مستوى الأس الهيدروجيني (0 - 14)</label>
+                <input type="number" id="ph" step="0.1" min="0" max="14" placeholder="7.2" required>
+                <p class="hint">النطاق الآمن: 6.5 – 8.5</p>
+              </div>
+              <div class="form-field">
+                <label for="turbidity">العكارة (NTU)</label>
+                <input type="number" id="turbidity" step="0.1" min="0" placeholder="1.5" required>
+                <p class="hint">المثالي: أقل من 1 NTU (الحد الأقصى 5)</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-field">
+                <label for="tds">المواد الصلبة الذائبة (ppm)</label>
+                <input type="number" id="tds" step="1" min="0" placeholder="250" required>
+                <p class="hint">المثالي: أقل من 500 ppm (الحد الأقصى 1000)</p>
+              </div>
+              <div class="form-field">
+                <label for="chlorine">الكلور (mg/L)</label>
+                <input type="number" id="chlorine" step="0.1" min="0" placeholder="0.5" required>
+                <p class="hint">النطاق الآمن: 0.2 – 1.0 (الحد الأقصى 4.0)</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-field">
+                <label for="iron">الحديد (mg/L)</label>
+                <input type="number" id="iron" step="0.01" min="0" placeholder="0.1" required>
+                <p class="hint">المثالي: أقل من 0.3 mg/L (حد منظمة الصحة العالمية)</p>
+              </div>
+              <div class="form-field">
+                <label for="hardness">العسر الكلي (mg/L)</label>
+                <input type="number" id="hardness" step="1" min="0" placeholder="150" required>
+                <p class="hint">ناعم: أقل من 150 · عسر: أكثر من 300</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="temperature">درجة الحرارة (°C)</label>
+              <input type="number" id="temperature" step="0.1" placeholder="22.5" required>
+              <p class="hint">الطبيعي: 15 – 25 °C</p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-microscope"></i> تحقق من سلامة العينة
+            </button>
+          </form>
+        </div>
+
+        <!-- النتيجة -->
+        <div id="results-panel" class="results-column">
+          <div id="results-card" class="card empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+            <h3 class="empty-title">لم يتم تحليل أي عينة بعد</h3>
+            <p class="empty-text">أدخل معايير العينة في النموذج أو اختر نموذجًا سريعًا لعرض تقرير فوري عن سلامة المياه.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- سجل عمليات التحقق -->
+      <div id="history-panel" class="card">
+        <h3 class="card-title"><i class="fa-solid fa-history"></i> سجل عمليات التحقق</h3>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>معرف العينة</th>
+                <th>المصدر</th>
+                <th>الأس الهيدروجيني</th>
+                <th>المواد الذائبة (ppm)</th>
+                <th>العكارة (NTU)</th>
+                <th>مؤشر السلامة</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="history-log">
+              <tr>
+                <td class="empty-row" colspan="7">لم تُسجَّل أي عينات حتى الآن.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ---- تبويب الاستشارات ---- -->
+    <section id="counseling-tab" class="tab-panel">
+
+      <div class="banner">
+        <div>
+          <h2 class="banner-title">استشارات جودة المياه والفحص المنزلي</h2>
+          <p class="banner-text">احصل على إرشاد شخصي من خبراء مياه معتمدين عبر مكالمة فيديو أو هاتف، أو اطلب فحصًا منزليًا في الموقع.</p>
+        </div>
+        <div class="banner-tags">
+          <span class="tag"><i class="fa-solid fa-shield-halved"></i> خبراء معتمدون</span>
+          <span class="tag"><i class="fa-solid fa-house-chimney"></i> زيارات منزلية</span>
+        </div>
+      </div>
+
+      <div class="counseling-grid">
+
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-calendar-check"></i> حجز جلسة استشارة</h3>
+
+          <form id="counseling-form" class="form">
+
+            <div class="form-field">
+              <label>اختر نوع الخدمة</label>
+              <div class="mode-grid">
+                <label class="mode">
+                  <input type="radio" name="counseling_type" value="Virtual Call Counseling" checked>
+                  <span class="mode-box">
+                    <i class="fa-solid fa-video"></i>
+                    <span class="mode-title">استشارة عبر مكالمة فيديو</span>
+                    <span class="mode-sub">استشارة هاتفية أو مرئية</span>
+                  </span>
+                </label>
+
+                <label class="mode">
+                  <input type="radio" name="counseling_type" value="Home Visit & Inspection">
+                  <span class="mode-box">
+                    <i class="fa-solid fa-house-user"></i>
+                    <span class="mode-title">فحص بزيارة منزلية</span>
+                    <span class="mode-sub">اختبار المياه والتشخيص في الموقع</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-field">
+                <label for="client-name">الاسم الكامل</label>
+                <input type="text" id="client-name" placeholder="محمد أحمد" required>
+              </div>
+              <div class="form-field">
+                <label for="client-phone">رقم الهاتف</label>
+                <input type="tel" id="client-phone" placeholder="+966 55 000 0000" required>
+              </div>
+            </div>
+
+            <div class="form-field hidden" id="address-container">
+              <label for="client-address">عنوان المنزل (للزيارة الميدانية)</label>
+              <input type="text" id="client-address" placeholder="شارع الأمواج 123، شقة 4ب، المدينة">
+            </div>
+
+            <div class="form-field">
+              <label for="specialist-select">الأخصائي المفضل</label>
+              <select id="specialist-select">
+                <option value="Yaala Assiri - Water Specialist">يالا عسيري (أخصائية مياه)</option>
+                <option value="Eng. Michael Vance - Filtration Systems Specialist">م. مايكل فانس (خبير أنظمة الترشيح)</option>
+                <option value="Elena Rostova - Aquatic & Bio-Safety Specialist">إيلينا روستوفا (أخصائية الأحياء المائية)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="form-field">
+                <label for="booking-date">التاريخ المفضل</label>
+                <input type="date" id="booking-date">
+                <p class="hint hidden" id="date-error">يرجى اختيار تاريخ.</p>
+              </div>
+              <div class="form-field">
+                <label for="booking-time">الوقت المفضل</label>
+                <select id="booking-time">
+                  <option value="10:00 AM - 11:00 AM">10:00 – 11:00 صباحًا</option>
+                  <option value="02:00 PM - 03:00 PM">02:00 – 03:00 مساءً</option>
+                  <option value="05:00 PM - 06:00 PM">05:00 – 06:00 مساءً</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="issue-notes">المشكلة في المياه / ملاحظات</label>
+              <textarea id="issue-notes" rows="3" placeholder="صف مخاوفك بشأن المياه..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-paper-plane"></i> تأكيد طلب الحجز
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <h3 class="card-title"><i class="fa-solid fa-user-tie"></i> الخبراء المميزون</h3>
+
+          <div class="expert-list">
+            <div class="expert">
+              
+              <div>
+                <h4 class="expert-name">يالا عسيري</h4>
+                <p class="expert-role">أخصائية مياه</p>
+                <p class="expert-bio">متخصصة في سلامة مياه الشرب والكشف عن المعادن الثقيلة وتوازن الأس الهيدروجيني.</p>
+              </div>
+            </div>
+
+            <div class="expert">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="خبير أنظمة الترشيح">
+              <div>
+                <h4 class="expert-name">م. مايكل فانس</h4>
+                <p class="expert-role">خبير أنظمة ترشيح المياه</p>
+                <p class="expert-bio">متخصص في تركيب مرشحات التناضح العكسي المنزلية وأنظمة المنزل الكاملة وتشخيص الشبكات.</p>
+              </div>
+            </div>
+
+            <div class="expert">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="أخصائية الأحياء المائية">
+              <div>
+                <h4 class="expert-name">إيلينا روستوفا</h4>
+                <p class="expert-role">أخصائية السلامة الحيوية المائية</p>
+                <p class="expert-bio">تركز على كيمياء مياه الأحواض والترشيح الحيوي وسلامة الكائنات المائية.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== نافذة التأكيد ========== -->
+  <div id="booking-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+      <h3 class="modal-title">تم استلام طلب الاستشارة!</h3>
+      <p class="modal-text">سجّل فريق الأخصائيين لدينا طلب موعدك.</p>
+
+      <div id="modal-details" class="modal-details"></div>
+
+      <button id="close-modal-btn" class="btn btn-primary btn-block" type="button">تم</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 منصة AquaPure لسلامة المياه. جميع الحقوق محفوظة.
+  </footer>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>

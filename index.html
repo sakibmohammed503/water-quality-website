@@ -4,241 +4,269 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AquaPure - Water Quality & Counseling Platform</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+<body>
 
-  <!-- Header & Navigation -->
-  <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="flex items-center space-x-3">
-        <i class="fa-solid font-bold fa-droplet text-cyan-300 text-3xl"></i>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <div class="brand">
+        <i class="fa-solid fa-droplet brand-icon"></i>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight">AquaPure</h1>
-          <p class="text-xs text-blue-100" data-en="Verification & Expert Advisory" data-ar="التحقق والاستشارة الخبيرة">Verification & Expert Advisory</p>
+          <h1 class="brand-title">AquaPure</h1>
+          <p class="brand-sub">Verification &amp; Expert Advisory</p>
         </div>
       </div>
-      
-      <div class="flex items-center gap-3">
-        <!-- Navigation Tabs -->
-        <nav class="flex space-x-2 bg-blue-700/60 p-1 rounded-xl">
-          <button id="tab-verify-btn" class="nav-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200">
-            <i class="fa-solid fa-vial mr-2"></i><span data-en="Water Verification" data-ar="التحقق من المياه">Water Verification</span>
-          </button>
-          <button id="tab-counseling-btn" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:bg-blue-600/50">
-            <i class="fa-solid fa-user-doctor mr-2"></i><span data-en="Book Counseling" data-ar="حجز استشارة">Book Counseling</span>
-          </button>
-        </nav>
 
-        <!-- Language Switcher Button -->
-        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm border border-white/30">
-          <i class="fa-solid fa-globe"></i> <span id="lang-text">العربية</span>
-        </button>
+      <div class="header-tools">
+        <a class="lang-link" href="index-ar.html" hreflang="ar" lang="ar">
+          <i class="fa-solid fa-globe"></i> العربية
+        </a>
       </div>
+
     </div>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
-    
-    <!-- SECTION 1: WATER QUALITY VERIFICATION TAB -->
-    <section id="verify-tab" class="space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- Left Column: Input Form -->
-        <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-          <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-flask text-blue-600"></i> <span data-en="Sample Parameters" data-ar="معايير العينة">Sample Parameters</span>
-          </h2>
-          <p class="text-xs text-slate-500 mb-6" data-en="Enter test measurements or select a preset to evaluate water safety." data-ar="أدخل قياسات الاختبار أو حدد نموذجًا لتقييم سلامة المياه.">Enter test measurements or select a preset to evaluate water safety.</p>
-          
-          <!-- Presets -->
-          <div class="mb-6">
-            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2" data-en="Quick Presets" data-ar="نماذج سريعة">Quick Presets</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button data-preset="tap" class="preset-btn text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 px-3 py-2 rounded-lg transition font-medium text-left flex items-center gap-1">
-                <i class="fa-solid fa-faucet text-slate-400"></i> <span data-en="Clean Tap" data-ar="صنبور نظيف">Clean Tap</span>
-              </button>
-              <button data-preset="aquarium" class="preset-btn text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 px-3 py-2 rounded-lg transition font-medium text-left flex items-center gap-1">
-                <i class="fa-solid fa-fish text-slate-400"></i> <span data-en="Fish Tank" data-ar="حوض سمك">Fish Tank</span>
-              </button>
-              <button data-preset="well" class="preset-btn text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 px-3 py-2 rounded-lg transition font-medium text-left flex items-center gap-1">
-                <i class="fa-solid fa-bore-hole text-slate-400"></i> <span data-en="Well Water" data-ar="ماء بئر">Well Water</span>
-              </button>
-              <button data-preset="polluted" class="preset-btn text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 px-3 py-2 rounded-lg transition font-medium text-left flex items-center gap-1">
-                <i class="fa-solid fa-triangle-exclamation text-slate-400"></i> <span data-en="Contaminated" data-ar="ملوث">Contaminated</span>
-              </button>
-            </div>
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-bubbles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero-inner">
+      <span class="hero-badge"><i class="fa-solid fa-droplet"></i> Certified water safety platform</span>
+      <h1 class="hero-title">Know exactly what is in your water</h1>
+      <p class="hero-sub">Measure pH, TDS, turbidity, chlorine, iron and hardness in seconds — get a clear safety verdict, the right treatment, and a report you can print or save as a PDF.</p>
+
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#input-panel" data-goto-tab="verify"><i class="fa-solid fa-flask"></i> Start verification</a>
+        <button class="hero-btn hero-btn-ghost" type="button" data-goto-tab="counseling"><i class="fa-solid fa-user-doctor"></i> Book a counseling session</button>
+      </div>
+
+      <ul class="hero-facts">
+        <li><i class="fa-solid fa-check"></i> 7 parameters</li>
+        <li><i class="fa-solid fa-bolt"></i> Instant verdict</li>
+        <li><i class="fa-solid fa-file-pdf"></i> Printable report</li>
+      </ul>
+    </div>
+
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,78 C160,54 320,102 480,96 C640,90 800,46 960,52 C1120,58 1280,104 1440,92 C1600,80 1760,38 1920,44 C2080,50 2240,96 2400,104 C2560,112 2720,66 2880,78 L2880,120 L0,120 Z"></path></svg>
+      <svg class="wave wave-2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,96 C200,70 400,110 600,104 C800,98 1000,62 1200,68 C1400,74 1600,112 1800,108 C2000,104 2200,70 2400,74 C2600,78 2760,108 2880,102 L2880,120 L0,120 Z"></path></svg>
+      <svg class="wave wave-3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,110 C240,96 480,118 720,114 C960,110 1200,92 1440,96 C1680,100 1920,120 2160,116 C2400,112 2640,96 2880,102 L2880,120 L0,120 Z"></path></svg>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="page">
+
+    <!-- ---- TAB 1: water verification ---- -->
+    <section id="verify-tab" class="tab-panel">
+
+      <div class="layout">
+
+        <!-- left side: the form -->
+        <div id="input-panel" class="card">
+          <h2 class="card-title"><i class="fa-solid fa-flask"></i> Sample Parameters</h2>
+          <p class="card-note">Enter test measurements or select a preset to evaluate water safety.</p>
+
+          <p class="label">Quick Presets</p>
+          <div class="preset-grid">
+            <button class="preset" type="button" data-preset="tap"><i class="fa-solid fa-faucet"></i> Clean Tap</button>
+            <button class="preset" type="button" data-preset="aquarium"><i class="fa-solid fa-fish"></i> Fish Tank</button>
+            <button class="preset" type="button" data-preset="well"><i class="fa-solid fa-bore-hole"></i> Well Water</button>
+            <button class="preset" type="button" data-preset="polluted"><i class="fa-solid fa-triangle-exclamation"></i> Contaminated</button>
           </div>
 
-          <form id="water-form" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Sample ID / Location Label" data-ar="معرف العينة / موقع التواجد">Sample ID / Location Label</label>
-              <input type="text" id="sample-id" placeholder="e.g., Kitchen Tap - Sample #1" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <form id="water-form" class="form">
+
+            <div class="form-field">
+              <label for="sample-id">Sample ID / Location Label</label>
+              <input type="text" id="sample-id" placeholder="e.g., Kitchen Tap - Sample #1" required>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Water Source" data-ar="مصدر المياه">Water Source</label>
-              <select id="water-source" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="Drinking / Municipal Tap" data-en="Drinking / Municipal Tap" data-ar="صنبور الشرب / البلدية">Drinking / Municipal Tap</option>
-                <option value="Aquarium / Fish Tank" data-en="Aquarium / Fish Tank" data-ar="حوض سمك / أحياء مائية">Aquarium / Fish Tank</option>
-                <option value="Groundwater / Well" data-en="Groundwater / Well" data-ar="مياه جوفية / بئر">Groundwater / Well</option>
-                <option value="Bottled Water" data-en="Bottled Water" data-ar="مياه معبأة">Bottled Water</option>
-                <option value="Pond / Lake Sample" data-en="Pond / Lake Sample" data-ar="عينة بركة / بحيرة">Pond / Lake Sample</option>
+            <div class="form-field">
+              <label for="water-source">Water Source</label>
+              <select id="water-source">
+                <option value="Drinking / Municipal Tap">Drinking / Municipal Tap</option>
+                <option value="Aquarium / Fish Tank">Aquarium / Fish Tank</option>
+                <option value="Groundwater / Well">Groundwater / Well</option>
+                <option value="Bottled Water">Bottled Water</option>
+                <option value="Pond / Lake Sample">Pond / Lake Sample</option>
               </select>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="pH Level (0 - 14)" data-ar="مستوى الأس الهيدروجيني (0 - 14)">pH Level (0 - 14)</label>
-                <input type="number" id="ph" step="0.1" min="0" max="14" placeholder="7.2" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="field-row">
+              <div class="form-field">
+                <label for="ph">pH Level (0 - 14)</label>
+                <input type="number" id="ph" step="0.1" min="0" max="14" placeholder="7.2" required>
+                <p class="hint">Safe range: 6.5 – 8.5</p>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Turbidity (NTU)" data-ar="العكر (NTU)">Turbidity (NTU)</label>
-                <input type="number" id="turbidity" step="0.1" min="0" placeholder="1.5" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="TDS (ppm)" data-ar="المواد الصلبة الذائبة (ppm)">TDS (ppm)</label>
-                <input type="number" id="tds" step="1" min="0" placeholder="250" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Chlorine (mg/L)" data-ar="الكلور (mg/L)">Chlorine (mg/L)</label>
-                <input type="number" id="chlorine" step="0.1" min="0" placeholder="0.5" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <div class="form-field">
+                <label for="turbidity">Turbidity (NTU)</label>
+                <input type="number" id="turbidity" step="0.1" min="0" placeholder="1.5" required>
+                <p class="hint">Ideal: &lt; 1 NTU (max 5)</p>
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Temperature (°C)" data-ar="درجة الحرارة (°C)">Temperature (°C)</label>
-              <input type="number" id="temperature" step="0.1" placeholder="22.5" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="field-row">
+              <div class="form-field">
+                <label for="tds">TDS (ppm)</label>
+                <input type="number" id="tds" step="1" min="0" placeholder="250" required>
+                <p class="hint">Ideal: &lt; 500 ppm (max 1000)</p>
+              </div>
+              <div class="form-field">
+                <label for="chlorine">Chlorine (mg/L)</label>
+                <input type="number" id="chlorine" step="0.1" min="0" placeholder="0.5" required>
+                <p class="hint">Safe range: 0.2 – 1.0 (max 4.0)</p>
+              </div>
             </div>
 
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-lg shadow transition flex justify-center items-center gap-2">
-              <i class="fa-solid fa-microscope"></i> <span data-en="Verify Sample Safety" data-ar="التحقق من سلامة العينة">Verify Sample Safety</span>
+            <div class="field-row">
+              <div class="form-field">
+                <label for="iron">Iron (mg/L)</label>
+                <input type="number" id="iron" step="0.01" min="0" placeholder="0.1" required>
+                <p class="hint">Ideal: &lt; 0.3 mg/L (WHO limit)</p>
+              </div>
+              <div class="form-field">
+                <label for="hardness">Hardness (mg/L)</label>
+                <input type="number" id="hardness" step="1" min="0" placeholder="150" required>
+                <p class="hint">Soft: &lt; 150 · Hard: &gt; 300</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="temperature">Temperature (°C)</label>
+              <input type="number" id="temperature" step="0.1" placeholder="22.5" required>
+              <p class="hint">Normal: 15 – 25 °C</p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-microscope"></i> Verify Sample Safety
             </button>
           </form>
         </div>
 
-        <!-- Right Column: Results Dashboard -->
-        <div class="lg:col-span-7 flex flex-col space-y-6">
-          <div id="results-card" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex-grow flex flex-col justify-center items-center text-center">
-            <div class="bg-blue-50 text-blue-500 p-4 rounded-full mb-3">
-              <i class="fa-solid fa-vial-circle-check text-4xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-700" data-en="No Sample Analyzed Yet" data-ar="لم يتم تحليل أي عينة بعد">No Sample Analyzed Yet</h3>
-            <p class="text-xs text-slate-400 max-w-sm mt-1" data-en="Fill out the parameters on the left or select a preset to generate an instant water safety report." data-ar="املأ المعايير على اليسار أو حدد نموذجًا لإنشاء تقرير فوري عن سلامة المياه.">Fill out the parameters on the left or select a preset to generate an instant water safety report.</p>
+        <!-- right side: the result -->
+        <div id="results-panel" class="results-column">
+          <div id="results-card" class="card empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+            <h3 class="empty-title">No Sample Analyzed Yet</h3>
+            <p class="empty-text">Fill out the parameters on the left or select a preset to generate an instant water safety report.</p>
           </div>
         </div>
+
       </div>
 
-      <!-- Log Section -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-history text-blue-600"></i> <span data-en="Verification History Log" data-ar="سجل عمليات التحقق">Verification History Log</span>
-        </h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+      <!-- history table -->
+      <div id="history-panel" class="card">
+        <h3 class="card-title"><i class="fa-solid fa-history"></i> Verification History Log</h3>
+
+        <div class="table-wrap">
+          <table class="data-table">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <th class="p-3" data-en="Sample ID" data-ar="معرف العينة">Sample ID</th>
-                <th class="p-3" data-en="Source" data-ar="المصدر">Source</th>
-                <th class="p-3">pH</th>
-                <th class="p-3" data-en="TDS (ppm)" data-ar="TDS (ppm)">TDS (ppm)</th>
-                <th class="p-3" data-en="Turbidity (NTU)" data-ar="العكر (NTU)">Turbidity (NTU)</th>
-                <th class="p-3" data-en="Safety Index" data-ar="مؤشر السلامة">Safety Index</th>
-                <th class="p-3" data-en="Status" data-ar="الحالة">Status</th>
+              <tr>
+                <th>Sample ID</th>
+                <th>Source</th>
+                <th>pH</th>
+                <th>TDS (ppm)</th>
+                <th>Turbidity (NTU)</th>
+                <th>Safety Index</th>
+                <th>Status</th>
               </tr>
             </thead>
-            <tbody id="history-log" class="divide-y divide-slate-100">
+            <tbody id="history-log">
               <tr>
-                <td colspan="7" class="p-4 text-center text-slate-400 italic" data-en="No samples recorded yet." data-ar="لم يتم تسجيل أي عينات حتى الآن.">No samples recorded yet.</td>
+                <td class="empty-row" colspan="7">No samples recorded yet.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
+
     </section>
 
-    <!-- SECTION 2: COUNSELING TAB -->
-    <section id="counseling-tab" class="hidden space-y-8">
-      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row justify-between items-center gap-4">
+    <!-- ---- TAB 2: book counseling ---- -->
+    <section id="counseling-tab" class="tab-panel">
+
+      <div class="banner">
         <div>
-          <h2 class="text-2xl font-bold" data-en="Water Quality Advisory & Home Inspection" data-ar="استشارات جودة المياه والفحص المنزلي">Water Quality Advisory & Home Inspection</h2>
-          <p class="text-blue-100 text-xs md:text-sm mt-1" data-en="Get personalized guidance from certified water scientists via video/phone call or request an in-person home inspection." data-ar="احصل على إرشادات شخصية من علماء المياه المعتمدين عبر مكالمة فيديو/هاتف أو اطلب فحصًا منزليًا.">Get personalized guidance from certified water scientists via video/phone call or request an in-person home inspection.</p>
+          <h2 class="banner-title">Water Quality Advisory &amp; Home Inspection</h2>
+          <p class="banner-text">Get personalized guidance from certified water scientists via video/phone call or request an in-person home inspection.</p>
         </div>
-        <div class="flex gap-2">
-          <span class="bg-white/20 px-3 py-1.5 rounded-lg text-xs font-medium backdrop-blur-sm"><i class="fa-solid fa-shield-halved mr-1"></i> <span data-en="Certified Experts" data-ar="خوبراء معتمدون">Certified Experts</span></span>
-          <span class="bg-white/20 px-3 py-1.5 rounded-lg text-xs font-medium backdrop-blur-sm"><i class="fa-solid fa-house-chimney text-emerald-300 mr-1"></i> <span data-en="Home Visits" data-ar="زيارات منزلية">Home Visits</span></span>
+        <div class="banner-tags">
+          <span class="tag"><i class="fa-solid fa-shield-halved"></i> Certified Experts</span>
+          <span class="tag"><i class="fa-solid fa-house-chimney"></i> Home Visits</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-          <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-calendar-check text-blue-600"></i> <span data-en="Schedule a Counseling Session" data-ar="جدولة جلسة استشارية">Schedule a Counseling Session</span>
-          </h3>
+      <div class="counseling-grid">
 
-          <form id="counseling-form" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-2" data-en="Select Service Mode" data-ar="اختر وضع الخدمة">Select Service Mode</label>
-              <div class="grid grid-cols-2 gap-4">
-                <label class="cursor-pointer">
-                  <input type="radio" name="counseling_type" value="Virtual Call Counseling" checked class="counseling-type-radio peer hidden">
-                  <div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-blue-600 peer-checked:bg-blue-50 transition">
-                    <i class="fa-solid fa-video text-blue-600 text-lg mb-1 block"></i>
-                    <span class="text-xs font-bold text-slate-700 block" data-en="Virtual Call Counseling" data-ar="استشارة عبر الفيديو">Virtual Call Counseling</span>
-                    <span class="text-[10px] text-slate-400" data-en="Phone or Video Consultation" data-ar="استشارة هاتفيًا أو مرئيًا">Phone or Video Consultation</span>
-                  </div>
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-calendar-check"></i> Schedule a Counseling Session</h3>
+
+          <form id="counseling-form" class="form">
+
+            <div class="form-field">
+              <label>Select Service Mode</label>
+              <div class="mode-grid">
+                <label class="mode">
+                  <input type="radio" name="counseling_type" value="Virtual Call Counseling" checked>
+                  <span class="mode-box">
+                    <i class="fa-solid fa-video"></i>
+                    <span class="mode-title">Virtual Call Counseling</span>
+                    <span class="mode-sub">Phone or Video Consultation</span>
+                  </span>
                 </label>
 
-                <label class="cursor-pointer">
-                  <input type="radio" name="counseling_type" value="Home Visit & Inspection" class="counseling-type-radio peer hidden">
-                  <div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-blue-600 peer-checked:bg-blue-50 transition">
-                    <i class="fa-solid fa-house-user text-indigo-600 text-lg mb-1 block"></i>
-                    <span class="text-xs font-bold text-slate-700 block" data-en="Home Visit Inspection" data-ar="فحص زيارة منزلية">Home Visit Inspection</span>
-                    <span class="text-[10px] text-slate-400" data-en="On-site Water Testing & Diagnostics" data-ar="اختبار المياه والتشخيص في الموقع">On-site Water Testing & Diagnostics</span>
-                  </div>
+                <label class="mode">
+                  <input type="radio" name="counseling_type" value="Home Visit & Inspection">
+                  <span class="mode-box">
+                    <i class="fa-solid fa-house-user"></i>
+                    <span class="mode-title">Home Visit Inspection</span>
+                    <span class="mode-sub">On-site Water Testing &amp; Diagnostics</span>
+                  </span>
                 </label>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
-                <input type="text" id="client-name" placeholder="John Doe" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="field-row">
+              <div class="form-field">
+                <label for="client-name">Full Name</label>
+                <input type="text" id="client-name" placeholder="John Doe" required>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
-                <input type="tel" id="client-phone" placeholder="+1 (555) 000-0000" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <div class="form-field">
+                <label for="client-phone">Phone Number</label>
+                <input type="tel" id="client-phone" placeholder="+1 (555) 000-0000" required>
               </div>
             </div>
 
-            <div id="address-container" class="hidden">
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Home Address (For On-Site Inspection)" data-ar="عنوان المنزل (للفحص في الموقع)">Home Address (For On-Site Inspection)</label>
-              <input type="text" id="client-address" placeholder="123 Ocean Drive, Apt 4B, City" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="form-field hidden" id="address-container">
+              <label for="client-address">Home Address (For On-Site Inspection)</label>
+              <input type="text" id="client-address" placeholder="123 Ocean Drive, Apt 4B, City">
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Preferred Specialist" data-ar="الاخصائي المفضل">Preferred Specialist</label>
-              <select id="specialist-select" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="Yaala Assiri - Water Specialist">Yaala Assiri (Water Specialist / أخصائية مياه)</option>
-                <option value="Eng. Michael Vance - Filtration Systems Specialist">Eng. Michael Vance (Filtration Specialist / خبير أنظمة التصفية)</option>
-                <option value="Elena Rostova - Aquatic & Bio-Safety Specialist">Elena Rostova (Aquatic Specialist / أخصائية الأحياء المائية)</option>
+            <div class="form-field">
+              <label for="specialist-select">Preferred Specialist</label>
+              <select id="specialist-select">
+                <option value="Yaala Assiri - Water Specialist">Yaala Assiri (Water Specialist)</option>
+                <option value="Eng. Michael Vance - Filtration Systems Specialist">Eng. Michael Vance (Filtration Specialist)</option>
+                <option value="Elena Rostova - Aquatic & Bio-Safety Specialist">Elena Rostova (Aquatic Specialist)</option>
               </select>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Preferred Date" data-ar="التاريخ المفضل">Preferred Date</label>
-                <input type="date" id="booking-date" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="field-row">
+              <div class="form-field">
+                <label for="booking-date">Preferred Date</label>
+                <input type="date" id="booking-date">
+                <p class="hint hidden" id="date-error">Please choose a date.</p>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Preferred Time Slot" data-ar="الوقت المفضل">Preferred Time Slot</label>
-                <select id="booking-time" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <div class="form-field">
+                <label for="booking-time">Preferred Time Slot</label>
+                <select id="booking-time">
                   <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
                   <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
                   <option value="05:00 PM - 06:00 PM">05:00 PM - 06:00 PM</option>
@@ -246,75 +274,72 @@
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-en="Water Issue / Notes" data-ar="مشكلة المياه / ملاحظات">Water Issue / Notes</label>
-              <textarea id="issue-notes" rows="3" placeholder="Describe your water concerns..." class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <div class="form-field">
+              <label for="issue-notes">Water Issue / Notes</label>
+              <textarea id="issue-notes" rows="3" placeholder="Describe your water concerns..."></textarea>
             </div>
 
-            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3 rounded-lg shadow transition flex justify-center items-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i> <span data-en="Confirm Booking Request" data-ar="تأكيد طلب الحجز">Confirm Booking Request</span>
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-paper-plane"></i> Confirm Booking Request
             </button>
           </form>
         </div>
 
-        <div class="lg:col-span-5 space-y-4">
-          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <i class="fa-solid fa-user-tie text-blue-600"></i> <span data-en="Featured Experts" data-ar="الخبراء المميزون">Featured Experts</span>
-          </h3>
+        <div>
+          <h3 class="card-title"><i class="fa-solid fa-user-tie"></i> Featured Experts</h3>
 
-          <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-4 items-center">
-            <img src="https://images.unsplash.com/photo-1594824813566-88855ce78963?auto=format&fit=crop&w=120&q=80" class="w-14 h-14 rounded-full object-cover border-2 border-blue-500" alt="Doctor Specialist">
-            <div>
-              <h4 class="text-sm font-bold text-slate-800">Yaala Assiri</h4>
-              <p class="text-xs text-blue-600 font-medium" data-en="Water Specialist" data-ar="أخصائية مياه">Water Specialist</p>
-              <p class="text-[11px] text-slate-500 mt-0.5" data-en="Specialized in drinking water safety, heavy metal detection, and pH balance." data-ar="متخصصة في سلامة مياه الشرب، الكشف عن المعادن الثقيلة، وتوازن الأس الهيدروجيني.">Specialized in drinking water safety, heavy metal detection, and pH balance.</p>
+          <div class="expert-list">
+            <div class="expert">
+             
+              <div>
+                <h4 class="expert-name">Yaala Assiri</h4>
+                <p class="expert-role">Water Specialist</p>
+                <p class="expert-bio">Specialized in drinking water safety, heavy metal detection, and pH balance.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-4 items-center">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-14 h-14 rounded-full object-cover border-2 border-blue-500" alt="Engineer Specialist">
-            <div>
-              <h4 class="text-sm font-bold text-slate-800">Eng. Michael Vance</h4>
-              <p class="text-xs text-blue-600 font-medium" data-en="Water Filtration Specialist" data-ar="خبير أنظمة التصفية">Water Filtration Specialist</p>
-              <p class="text-[11px] text-slate-500 mt-0.5" data-en="Expert in home RO filter installation, whole-house systems, and pipe diagnostics." data-ar="خبير في تركيب مرشحات التناضح العكسي المنزلية والأنظمة الشاملة للمنازل.">Expert in home RO filter installation, whole-house systems, and pipe diagnostics.</p>
+            <div class="expert">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Filtration Specialist">
+              <div>
+                <h4 class="expert-name">Eng. Michael Vance</h4>
+                <p class="expert-role">Water Filtration Specialist</p>
+                <p class="expert-bio">Expert in home RO filter installation, whole-house systems, and pipe diagnostics.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-4 items-center">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" class="w-14 h-14 rounded-full object-cover border-2 border-blue-500" alt="Aquatic Specialist">
-            <div>
-              <h4 class="text-sm font-bold text-slate-800">Elena Rostova</h4>
-              <p class="text-xs text-blue-600 font-medium" data-en="Aquatic Biosafety Specialist" data-ar="أخصائية السلامة الحيوية المائية">Aquatic Biosafety Specialist</p>
-              <p class="text-[11px] text-slate-500 mt-0.5" data-en="Focuses on aquarium water chemistry, bio-filtration, and aquatic species wellness." data-ar="تركز على كيمياء مياه الأحواض، الترشيح الحيوي، وسلامة الكائنات المائية.">Focuses on aquarium water chemistry, bio-filtration, and aquatic species wellness.</p>
+            <div class="expert">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Aquatic Specialist">
+              <div>
+                <h4 class="expert-name">Elena Rostova</h4>
+                <p class="expert-role">Aquatic Biosafety Specialist</p>
+                <p class="expert-bio">Focuses on aquarium water chemistry, bio-filtration, and aquatic species wellness.</p>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
   </main>
 
-  <!-- Confirmation Modal -->
-  <div id="booking-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-xl">
-      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
-        <i class="fa-solid fa-check"></i>
-      </div>
-      <h3 class="text-lg font-bold text-slate-800" data-en="Counseling Request Received!" data-ar="تم استلام طلب الاستشارة!">Counseling Request Received!</h3>
-      <p class="text-xs text-slate-500 mt-1" data-en="Our specialist team has logged your appointment request." data-ar="لقد قام فريق الخبراء لدينا بتسجيل طلب موعدك.">Our specialist team has logged your appointment request.</p>
+  <!-- ========== CONFIRMATION POPUP ========== -->
+  <div id="booking-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+      <h3 class="modal-title">Counseling Request Received!</h3>
+      <p class="modal-text">Our specialist team has logged your appointment request.</p>
 
-      <div id="modal-details" class="my-4 p-4 bg-slate-50 rounded-xl text-left text-xs space-y-2 border border-slate-200"></div>
+      <div id="modal-details" class="modal-details"></div>
 
-      <button id="close-modal-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-2.5 rounded-lg transition" data-en="Done" data-ar="تم">
-        Done
-      </button>
+      <button id="close-modal-btn" class="btn btn-primary btn-block" type="button">Done</button>
     </div>
   </div>
 
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-    &copy; 2026 AquaPure Water Safety Platform. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span>
+  <footer class="site-footer">
+    &copy; 2026 AquaPure Water Safety Platform. All rights reserved.
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
