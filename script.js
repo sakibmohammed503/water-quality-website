@@ -192,6 +192,94 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var historyLog = [];
 
+  /* ---- backend connection ----
+     The server (server.js) saves each form submit. If the server is
+     not reachable (for example the page is opened as a local file),
+     the item is kept in localStorage and sent again on the next load. */
+  var apiBase = window.location.protocol.indexOf("http") === 0 ? "" : "http://localhost:3000";
+
+  function queuePending(kind, payload) {
+    try {
+      var key = "aquapure_pending_" + kind;
+      var items = JSON.parse(localStorage.getItem(key) || "[]");
+      items.push(payload);
+      localStorage.setItem(key, JSON.stringify(items));
+    } catch (e) { /* storage unavailable: data stays in the page only */ }
+  }
+
+  function takePending(kind) {
+    try {
+      var key = "aquapure_pending_" + kind;
+      var items = JSON.parse(localStorage.getItem(key) || "[]");
+      localStorage.removeItem(key);
+      return items;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // POST JSON to the backend; resolves with the saved record, or null on failure
+  function postToServer(path, payload) {
+    return fetch(apiBase + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      if (!response.ok) { throw new Error("Server answered " + response.status); }
+      return response.json();
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function saveWaterTest(payload) {
+    return postToServer("/api/water-tests", payload).then(function (saved) {
+      if (!saved) { queuePending("water-tests", payload); }
+      return saved;
+    });
+  }
+
+  function saveBooking(payload) {
+    return postToServer("/api/bookings", payload).then(function (saved) {
+      if (!saved) { queuePending("bookings", payload); }
+      return saved;
+    });
+  }
+
+  // resend anything that could not be saved earlier
+  function flushPending() {
+    takePending("water-tests").forEach(function (payload) { postToServer("/api/water-tests", payload); });
+    takePending("bookings").forEach(function (payload) { postToServer("/api/bookings", payload); });
+  }
+
+  // load past tests from the server so the history table survives a refresh
+  function loadHistoryFromServer() {
+    flushPending();
+    fetch(apiBase + "/api/water-tests")
+      .then(function (response) {
+        if (!response.ok) { throw new Error("Server answered " + response.status); }
+        return response.json();
+      })
+      .then(function (tests) {
+        if (!Array.isArray(tests) || tests.length === 0) { return; }
+        historyLog = tests.map(function (test) {
+          return {
+            id: test.sampleId,
+            source: test.source,
+            ph: test.ph,
+            tds: test.tds,
+            turbidity: test.turbidity,
+            score: test.score,
+            status: test.status || ""
+          };
+        });
+        updateHistoryTable();
+      })
+      .catch(function () { /* server offline: keep the empty in-page history */ });
+  }
+
+  loadHistoryFromServer();
+
   /* ---- buttons in the hero section ---- */
 
   // There are no header tabs any more: the verification form and the
@@ -864,6 +952,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     updateHistoryTable();
+
+    // save the test on the server so it is kept after a refresh
+    saveWaterTest({
+      sampleId: sampleId,
+      source: source,
+      ph: ph,
+      turbidity: turbidity,
+      tds: tds,
+      chlorine: chlorine,
+      iron: iron,
+      hardness: hardness,
+      temperature: temp,
+      score: score,
+      status: statusText,
+      lang: isArabic ? "ar" : "en"
+    });
   }
 
   // one small box in the report
@@ -989,6 +1093,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (notes === "") {
       notes = translate("None provided");
     }
+
+    // save the booking on the server so it is kept after a refresh
+    saveBooking({
+      type: type,
+      name: name,
+      phone: phone,
+      address: address,
+      specialist: specialist,
+      date: date,
+      time: time,
+      notes: get("issue-notes").value,
+      lang: isArabic ? "ar" : "en"
+    });
 
     var html = "";
 

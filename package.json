@@ -1,0 +1,10 @@
+{
+  "name": "aquapure",
+  "version": "1.0.0",
+  "description": "AquaPure water quality site with a small data-collection backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true
+}
