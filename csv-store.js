@@ -5,7 +5,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const DATA_DIR = path.join(__dirname, "data");
+// Allow a custom data folder (for example a Render persistent disk mount path)
+// via the DATA_DIR environment variable. Default: ./data next to this file.
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, "data");
+
+// Make sure the folder exists (Render and other hosts start with an empty disk)
+try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch (_) { /* ignore; writes will fail later with a clear error */ }
 
 // Column order for each file (this also becomes the first row in Excel)
 const COLUMNS = {
@@ -138,4 +143,4 @@ function readRecords(fileName) {
   return records;
 }
 
-module.exports = { appendRecord, getDataDir, COLUMNS, readRecords, parseCsv };
+module.exports = { appendRecord, getDataDir, COLUMNS, readRecords, parseCsv, filePathFor };

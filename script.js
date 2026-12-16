@@ -967,6 +967,10 @@ document.addEventListener("DOMContentLoaded", function () {
       score: score,
       status: statusText,
       lang: isArabic ? "ar" : "en"
+    }).then(function (saved) {
+      if (!saved) {
+        alert("Could not save the test on the server. If the CSV file is open in Excel, close it and try again. The request is kept in this browser and will be sent again later.");
+      }
     });
   }
 
@@ -1105,6 +1109,10 @@ document.addEventListener("DOMContentLoaded", function () {
       time: time,
       notes: get("issue-notes").value,
       lang: isArabic ? "ar" : "en"
+    }).then(function (saved) {
+      if (!saved) {
+        alert("Could not save the booking on the server. If the CSV file is open in Excel, close it and try again. The request is kept in this browser and will be sent again later.");
+      }
     });
 
     var html = "";

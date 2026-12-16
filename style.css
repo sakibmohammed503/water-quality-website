@@ -808,6 +808,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background: #e2e8f0;
 }
 
+.export-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
 /* ---------- 6. Results report ---------- */
 
 .results-column {

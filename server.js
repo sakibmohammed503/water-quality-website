@@ -120,7 +120,14 @@ const server = http.createServer(async (req, res) => {
       if (Object.values(test).some((v) => typeof v === "number" && !Number.isFinite(v))) {
         return sendJson(res, 400, { error: "Numeric fields must be numbers" });
       }
-      csvStore.appendRecord("waterTests", test);
+      try {
+        csvStore.appendRecord("waterTests", test);
+      } catch (err) {
+        const msg = err && err.code === "EBUSY"
+          ? "The CSV file is open in Excel. Close it and try again."
+          : (err && err.message) || "Could not save the CSV file";
+        return sendJson(res, 503, { error: msg });
+      }
       return sendJson(res, 201, test);
     }
 
@@ -148,8 +155,40 @@ const server = http.createServer(async (req, res) => {
         lang: body.lang ? String(body.lang).slice(0, 10) : null,
         createdAt: formatNow(),
       };
-      csvStore.appendRecord("bookings", booking);
+      try {
+        csvStore.appendRecord("bookings", booking);
+      } catch (err) {
+        const msg = err && err.code === "EBUSY"
+          ? "The CSV file is open in Excel. Close it and try again."
+          : (err && err.message) || "Could not save the CSV file";
+        return sendJson(res, 503, { error: msg });
+      }
       return sendJson(res, 201, booking);
+    }
+
+    // ---------- CSV download (open the file in Excel) ----------
+    if ((pathname === "/api/water-tests.csv" || pathname === "/api/bookings.csv") && req.method === "GET") {
+      const storeName = pathname === "/api/water-tests.csv" ? "waterTests" : "bookings";
+      const columns = csvStore.COLUMNS[storeName];
+      const filePath = csvStore.filePathFor(storeName);
+      const slug = storeName === "waterTests" ? "water-tests" : "bookings";
+      // If the file does not exist yet, send just the header row so Excel still opens cleanly.
+      if (!fs.existsSync(filePath)) {
+        const header = "\uFEFF" + columns.join(",") + "\n";
+        res.writeHead(200, {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": 'attachment; filename="' + slug + '.csv"',
+          "Content-Length": Buffer.byteLength(header),
+        });
+        return res.end(header);
+      }
+      const stat = fs.statSync(filePath);
+      res.writeHead(200, {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="' + slug + '.csv"',
+        "Content-Length": stat.size,
+      });
+      return fs.createReadStream(filePath).pipe(res);
     }
 
     if (pathname.startsWith("/api/")) {
